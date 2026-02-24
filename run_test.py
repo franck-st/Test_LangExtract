@@ -1,4 +1,4 @@
-# API_KEY = "xxx"
+# API_KEY = "xxxxx"
 # MODEL_ID = os.environ.get("LANGEXTRACT_MODEL", "gemini-2.0-flash")
 
 #!/usr/bin/env python3
