@@ -1,7 +1,7 @@
-langextract
-pydantic
-pandas
-scikit-learn
-rich
-python-dotenv
-pypdf-
+langextract==1.1.1
+pydantic==2.12.5
+pandas==2.3.3
+scikit-learn==1.8.0
+rich==14.3.3
+python-dotenv==1.2.1
+pypdf==6.7.2
