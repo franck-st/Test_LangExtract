@@ -15,6 +15,8 @@ import sys
 import textwrap
 import time
 
+from dotenv import load_dotenv
+
 import langextract as lx
 from langextract.core import exceptions as lx_exceptions
 
@@ -80,14 +82,16 @@ DATA_DIR = os.path.join(os.path.dirname(__file__), "data")
 INPUT_FILE = os.path.join(DATA_DIR, "test_datas.txt")
 EXPECTED_FILE = os.path.join(DATA_DIR, "correct_outputs.json")
 
-API_KEY = "xxx"
+# On charge la clé API depuis le fichier .env, jamais en dur dans le code
+load_dotenv()
+API_KEY = os.environ.get("LANGEXTRACT_API_KEY") or os.environ.get("GEMINI_API_KEY")
 MODEL_ID = os.environ.get("LANGEXTRACT_MODEL", "gemini-2.5-flash")
 
 MAX_RETRIES = 3
 RETRY_WAIT_SECONDS = 60
 
 if not API_KEY:
-    sys.exit("❌  Variable d'environnement LANGEXTRACT_API_KEY (ou GEMINI_API_KEY) non définie.")
+    sys.exit("❌  Clé API manquante : définis LANGEXTRACT_API_KEY dans le fichier .env (ou GEMINI_API_KEY).")
 
 # ---------------------------------------------------------------------------
 # Chargement des données
