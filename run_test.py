@@ -20,7 +20,7 @@ from dotenv import load_dotenv
 import langextract as lx
 from langextract.core import exceptions as lx_exceptions
 
-from utils import compare_json
+from utils import compare_json, ajouter_facilite
 
 # ---------------------------------------------------------------------------
 # Fonctions utilitaires
@@ -299,7 +299,8 @@ for i, ext in enumerate(result.extractions):
             "type": attrs.get("type", ""),
             "maturite_mois": maturite,
         }
-        predicted_output["facilites"].append(fac)
+        # On fusionne les tranches du même nom au lieu de les empiler
+        ajouter_facilite(predicted_output["facilites"], fac)
 
     elif cls == "marge_initiale":
         val = _to_number(attrs.get("valeur"))

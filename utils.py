@@ -63,3 +63,15 @@ def compare_json(prediction, truth):
 
     final_score = (score / total_fields) * 100 if total_fields > 0 else 0
     return final_score, details
+
+
+def ajouter_facilite(facilites, fac):
+    # On ajoute la tranche, ou on la fusionne si une tranche du même nom existe déjà
+    for f in facilites:
+        if f["nom"] == fac["nom"]:
+            # On complète seulement les champs vides, sans écraser ce qui est déjà rempli
+            for cle in fac:
+                if f[cle] in (None, "", "null") and fac[cle] not in (None, "", "null"):
+                    f[cle] = fac[cle]
+            return
+    facilites.append(fac)
