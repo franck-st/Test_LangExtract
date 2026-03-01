@@ -1,0 +1,37 @@
+CONTRAT DE CRÉDIT - PROJET  
+"BORÉAL"        
+DATE : 05 Février 2026
+
+ENTRE :
+(1) NORD ATELIERS SAS (l'"Emprunteur"),  
+    société au capital de 80 000 EUR.
+(2) BANQUE DES CIMES S.A.  
+    (l'"Agent").
+
+1.1   Structure des Crédits  
+L'Agent met à disposition de l'Emprunteur  
+une ligne de crédit (la "Ligne Boréale")  
+d'un montant principal de  
+300 000 EUR  
+(trois cent mille euros).
+
+1.3   Dates de Maturité  
+- Pour la Ligne Boréale :  
+54 mois après la Date de Signature.
+
+2.2   Grille de Marge  
+La marge initiale applicable est fixée à  
+2,60% l'an.  
+Elle sera révisée trimestriellement selon le ratio de Levier.
+
+3.2   Ratios à respecter  
+(a) Levier Financier : le ratio Dette/EBITDA ne dépasse pas  
+4,25:1 pour l'exercice clos au 31 décembre 2026.  
+(b) Couverture des Intérêts : le ratio EBITDA / Frais Financiers  
+doit être supérieur à  
+3,25:1.
+
+4.   Cas de Défaut Croisé  
+Un Cas de Défaut survient si l'Emprunteur ne paie pas une dette  
+financière externe, à condition que le montant agrégé dépasse  
+150 000 EUR.

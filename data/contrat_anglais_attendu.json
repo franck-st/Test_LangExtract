@@ -1,0 +1,22 @@
+{
+    "nom_projet": "HARBOR",
+    "emprunteur": "HARBOR LOGISTICS LTD",
+    "agent": "MERIDIAN BANK PLC",
+    "facilites": [
+        {
+            "nom": "Term Loan",
+            "montant": 500000,
+            "devise": "EUR",
+            "type": "Term Loan",
+            "maturite_mois": 36
+        }
+    ],
+    "marge_initiale_pct": 2.10,
+    "covenants": {
+        "levier_max_2026": 3.50
+    },
+    "seuil_defaut_croise": {
+        "montant": 250000,
+        "devise": "EUR"
+    }
+}

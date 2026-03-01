@@ -1,0 +1,21 @@
+CREDIT AGREEMENT — PROJECT "HARBOR"
+DATE: 10 February 2026
+
+BETWEEN:
+(1) HARBOR LOGISTICS LTD (the "Borrower"), a company with a share capital of 200 000 EUR.
+(2) MERIDIAN BANK PLC (the "Agent").
+
+1. Facilities
+The Agent makes available to the Borrower a single term loan (the "Term Loan") in a principal amount of 500 000 EUR (five hundred thousand euros), for the financing of a new warehouse.
+
+2. Repayment
+The Term Loan is repayable in 36 monthly instalments; the final maturity occurs 36 months after the signing date of this agreement.
+
+3. Interest
+The Term Loan bears interest at a rate per annum equal to EURIBOR 3 month plus an initial margin of 2.10% per annum, payable monthly in arrears.
+
+4. Financial covenants
+The Borrower shall ensure that the ratio of Net Debt to EBITDA does not exceed 3.50:1 for the financial year ending 31 December 2026.
+
+5. Cross default
+An Event of Default occurs if the Borrower fails to pay any financial indebtedness when due, provided that the aggregate amount of such indebtedness exceeds 250 000 EUR (two hundred fifty thousand euros).
