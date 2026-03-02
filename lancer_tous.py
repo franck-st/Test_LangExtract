@@ -279,13 +279,20 @@ def reconstruire(extractions):
     return predicted
 
 
-def lancer_contrat(nom, fichier_txt, fichier_attendu, model_id):
-    # On lance un contrat : cache d'abord, sinon appel API. Retourne (score, duree, ok, total).
-    if not API_KEY:
+def lancer_contrat(nom, fichier_txt, fichier_attendu, model_id, model_url=None, timeout=None, num_ctx=None, temperature=None, prompt=None, exemples=None):
+    # On lance un contrat : cache d'abord, sinon appel. Retourne (score, duree, ok, total).
+    # model_url / timeout / num_ctx / temperature / prompt / exemples servent aux modèles locaux (Ollama).
+    if not API_KEY and model_url is None:
         sys.exit("Clé API manquante : définis LANGEXTRACT_API_KEY dans le fichier .env.")
 
-    cache = os.path.join(DATA_DIR, "resultats", f"{nom}_{model_id}.json")
-    cache_viz = os.path.join(DATA_DIR, "resultats", f"{nom}_{model_id}.jsonl")
+    # On surcharge le prompt et les exemples si besoin (petits modèles locaux)
+    prompt = prompt if prompt is not None else prompt_description
+    exemples = exemples if exemples is not None else examples
+
+    # On assainit le nom du modèle pour les fichiers (« : » est interdit sous Windows)
+    modele_fichier = model_id.replace(":", "-")
+    cache = os.path.join(DATA_DIR, "resultats", f"{nom}_{modele_fichier}.json")
+    cache_viz = os.path.join(DATA_DIR, "resultats", f"{nom}_{modele_fichier}.jsonl")
 
     with open(os.path.join(DATA_DIR, fichier_txt), encoding="utf-8") as f:
         raw_text = f.read()
@@ -306,22 +313,36 @@ def lancer_contrat(nom, fichier_txt, fichier_attendu, model_id):
         docs = list(lx.io.load_annotated_documents_jsonl(cache_viz, show_progress=False))
         extractions = [en_dict(e) for e in docs[0].extractions]
     else:
-        # Appel API (une requête à la fois)
-        print(f"  Appel API pour {nom} ({model_id}) ...")
+        # Appel (API cloud ou modèle local), une requête à la fois
+        print(f"  Appel pour {nom} ({model_id}) ...")
         t0 = time.time()
+        kwargs = {}
+        if model_url is None:
+            kwargs["api_key"] = API_KEY
+        else:
+            kwargs["model_url"] = model_url
+        params = {}
+        if timeout is not None:
+            params["timeout"] = timeout
+        if num_ctx is not None:
+            params["num_ctx"] = num_ctx
+        if temperature is not None:
+            params["temperature"] = temperature
+        if params:
+            kwargs["language_model_params"] = params
         try:
             result = lx.extract(
                 text_or_documents=raw_text,
-                prompt_description=prompt_description,
-                examples=examples,
+                prompt_description=prompt,
+                examples=exemples,
                 model_id=model_id,
-                api_key=API_KEY,
                 extraction_passes=1,
+                **kwargs,
             )
         except lx_exceptions.InferenceRuntimeError as e:
             if "429" in str(e):
-                sys.exit(f"Quota atteint (429) sur {nom} : attends un peu puis relance le script, les contrats déjà faits sont en cache.")
-            sys.exit(f"Erreur API sur {nom} : {e}")
+                raise RuntimeError(f"Quota atteint (429) sur {nom} : attends un peu puis relance, les contrats déjà faits sont en cache.")
+            raise RuntimeError(f"Erreur sur {nom} ({model_id}) : {e}")
         duree = round(time.time() - t0, 2)
         extractions = [en_dict(e) for e in result.extractions]
         a_sauvegarder = True
@@ -359,12 +380,16 @@ if __name__ == "__main__":
     table.add_column("Champs OK", justify="right")
 
     for fichier_txt, fichier_attendu, nom in CONTRATS:
-        score, duree, ok, total = lancer_contrat(nom, fichier_txt, fichier_attendu, MODEL_ID)
-        table.add_row(
-            nom,
-            f"{score:.1f}",
-            f"{duree:.1f}" if duree is not None else "-",
-            f"{ok}/{total}",
-        )
+        try:
+            score, duree, ok, total = lancer_contrat(nom, fichier_txt, fichier_attendu, MODEL_ID)
+            table.add_row(
+                nom,
+                f"{score:.1f}",
+                f"{duree:.1f}" if duree is not None else "-",
+                f"{ok}/{total}",
+            )
+        except RuntimeError as e:
+            print(f"  {nom} : {e}")
+            table.add_row(nom, "erreur", "-", "-")
 
     console.print(table)
