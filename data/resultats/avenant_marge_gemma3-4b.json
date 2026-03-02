@@ -1,0 +1,36 @@
+{
+  "contrat": "avenant_marge",
+  "modele": "gemma3:4b",
+  "score": 50.0,
+  "duree_secondes": 31.62,
+  "extractions": [
+    {
+      "extraction_class": "nom_projet",
+      "extraction_text": "HÉLICE",
+      "attributes": {}
+    },
+    {
+      "extraction_class": "emprunteur",
+      "extraction_text": "INDUSTRIE X-SUD SAS",
+      "attributes": {}
+    },
+    {
+      "extraction_class": "facilite",
+      "extraction_text": "avenant N°1 au contrat de crédit multi-tranches du 17 Février 2026",
+      "attributes": {
+        "nom": "avenant N°1 au contrat de crédit multi-tranches du 17 Février 2026",
+        "montant": null,
+        "devise": null,
+        "type": null,
+        "maturite_mois": null
+      }
+    },
+    {
+      "extraction_class": "marge_initiale",
+      "extraction_text": "3,25% l'an à 2,95% l'an",
+      "attributes": {
+        "valeur": 3.25
+      }
+    }
+  ]
+}

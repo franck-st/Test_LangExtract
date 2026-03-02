@@ -1,0 +1,49 @@
+{
+  "contrat": "mal_mis_en_page",
+  "modele": "gemma3:4b",
+  "score": 56.13,
+  "duree_secondes": 46.2,
+  "extractions": [
+    {
+      "extraction_class": "nom_projet",
+      "extraction_text": "BORÉAL",
+      "attributes": {}
+    },
+    {
+      "extraction_class": "emprunteur",
+      "extraction_text": "NORD ATELIERS SAS",
+      "attributes": {}
+    },
+    {
+      "extraction_class": "facilite",
+      "extraction_text": "Ligne Boréale : d'un montant principal de 300 000 EUR",
+      "attributes": {
+        "nom": "Ligne Boréale",
+        "montant": 300000,
+        "devise": "EUR",
+        "type": "ligne de crédit",
+        "maturite_mois": 54
+      }
+    },
+    {
+      "extraction_class": "marge_initiale",
+      "extraction_text": "2,60% l'an",
+      "attributes": {
+        "valeur": 2.6
+      }
+    },
+    {
+      "extraction_class": "emprunteur",
+      "extraction_text": "Emprunteur",
+      "attributes": {}
+    },
+    {
+      "extraction_class": "facilite",
+      "extraction_text": "Un Cas de Défaut survient si l'Emprunteur ne paie pas une dette financière externe, à condition que le montant agrégé dépasse 150 000 EUR.",
+      "attributes": {
+        "montant": 150000,
+        "devise": "EUR"
+      }
+    }
+  ]
+}

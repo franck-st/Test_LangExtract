@@ -10,7 +10,6 @@ import textwrap
 import time
 
 import langextract as lx
-from langextract.core import exceptions as lx_exceptions
 from dotenv import load_dotenv
 from rich.console import Console
 from rich.table import Table
@@ -339,10 +338,11 @@ def lancer_contrat(nom, fichier_txt, fichier_attendu, model_id, model_url=None, 
                 extraction_passes=1,
                 **kwargs,
             )
-        except lx_exceptions.InferenceRuntimeError as e:
+        except Exception as e:
+            # Attrape aussi les ValueError du resolver (modèle local qui renvoie des « null »)
             if "429" in str(e):
                 raise RuntimeError(f"Quota atteint (429) sur {nom} : attends un peu puis relance, les contrats déjà faits sont en cache.")
-            raise RuntimeError(f"Erreur sur {nom} ({model_id}) : {e}")
+            raise RuntimeError(f"Erreur sur {nom} ({model_id}) : {type(e).__name__}: {e}")
         duree = round(time.time() - t0, 2)
         extractions = [en_dict(e) for e in result.extractions]
         a_sauvegarder = True

@@ -1,0 +1,49 @@
+{
+  "contrat": "anglais",
+  "modele": "gemma3:4b",
+  "score": 58.38,
+  "duree_secondes": 44.87,
+  "extractions": [
+    {
+      "extraction_class": "nom_projet",
+      "extraction_text": "HARBOR",
+      "attributes": {}
+    },
+    {
+      "extraction_class": "emprunteur",
+      "extraction_text": "HARBOR LOGISTICS LTD",
+      "attributes": {}
+    },
+    {
+      "extraction_class": "facilite",
+      "extraction_text": "The Agent makes available to the Borrower a single term loan (the \"Term Loan\") in a principal amount of 500 000 EUR (five hundred thousand euros), for the financing of a new warehouse.",
+      "attributes": {
+        "nom": "Term Loan",
+        "montant": 500000,
+        "devise": "EUR",
+        "type": "single term loan",
+        "maturite_mois": 36
+      }
+    },
+    {
+      "extraction_class": "marge_initiale",
+      "extraction_text": "2.10%",
+      "attributes": {
+        "valeur": 2.1
+      }
+    },
+    {
+      "extraction_class": "emprunteur",
+      "extraction_text": "Borrower",
+      "attributes": {}
+    },
+    {
+      "extraction_class": "facilite",
+      "extraction_text": "aggregate amount of such indebtedness exceeds 250 000 EUR (two hundred fifty thousand euros).",
+      "attributes": {
+        "montant": 250000,
+        "devise": "EUR"
+      }
+    }
+  ]
+}
