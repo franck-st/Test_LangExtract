@@ -1,0 +1,18 @@
+CONTRAT DE PRÊT — PROJET "NOUVEL ATELIER"
+DATE : 12 Janvier 2026
+
+ENTRE :
+(1) MENUISERIE BERTHOUD SAS (l'"Emprunteur"), société par actions simplifiée au capital de 50 000 EUR.
+(2) BANQUE VERTE ATLANTIQUE S.A. (le "Prêteur").
+
+1. Objet du prêt
+Le Prêteur accorde à l'Emprunteur un prêt amortissable (le "Prêt Unique") d'un montant principal de 120 000 EUR (cent vingt mille euros), destiné au financement du nouvel atelier de production.
+
+2. Remboursement
+Le Prêt Unique est remboursable en 48 mensualités constantes ; la dernière échéance intervient 48 mois après la date de signature du présent contrat.
+
+3. Taux d'intérêt
+Le Prêt Unique porte intérêt au taux annuel égal à l'EURIBOR 3 mois, majoré d'une marge initiale de 1,80% l'an, payable mensuellement à terme échu.
+
+4. Cas de défaut
+Un cas de défaut survient si l'Emprunteur ne paie pas une échéance dans les 15 jours suivant sa date d'exigibilité.

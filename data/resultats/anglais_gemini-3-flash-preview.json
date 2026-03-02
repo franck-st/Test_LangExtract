@@ -1,0 +1,57 @@
+{
+  "contrat": "anglais",
+  "modele": "gemini-3-flash-preview",
+  "score": 100.0,
+  "duree_secondes": 183.59,
+  "extractions": [
+    {
+      "extraction_class": "nom_projet",
+      "extraction_text": "HARBOR",
+      "attributes": {}
+    },
+    {
+      "extraction_class": "emprunteur",
+      "extraction_text": "HARBOR LOGISTICS LTD",
+      "attributes": {}
+    },
+    {
+      "extraction_class": "agent",
+      "extraction_text": "MERIDIAN BANK PLC",
+      "attributes": {}
+    },
+    {
+      "extraction_class": "facilite",
+      "extraction_text": "single term loan (the \"Term Loan\") in a principal amount of 500 000 EUR (five hundred thousand euros) [...] final maturity occurs 36 months after the signing date of this agreement.",
+      "attributes": {
+        "nom": "Term Loan",
+        "montant": "500000",
+        "devise": "EUR",
+        "type": "term loan",
+        "maturite_mois": "36"
+      }
+    },
+    {
+      "extraction_class": "marge_initiale",
+      "extraction_text": "2.10%",
+      "attributes": {
+        "valeur": "2.10"
+      }
+    },
+    {
+      "extraction_class": "covenant_levier",
+      "extraction_text": "ratio of Net Debt to EBITDA does not exceed 3.50:1 for the financial year ending 31 December 2026",
+      "attributes": {
+        "annee": "2026",
+        "ratio": "3.50"
+      }
+    },
+    {
+      "extraction_class": "seuil_defaut_croise",
+      "extraction_text": "250 000 EUR",
+      "attributes": {
+        "montant": "250000",
+        "devise": "EUR"
+      }
+    }
+  ]
+}

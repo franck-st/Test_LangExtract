@@ -1,0 +1,14 @@
+{
+    "nom_projet": "NOUVEL ATELIER",
+    "emprunteur": "MENUISERIE BERTHOUD SAS",
+    "facilites": [
+        {
+            "nom": "Prêt Unique",
+            "montant": 120000,
+            "devise": "EUR",
+            "type": "Prêt amortissable",
+            "maturite_mois": 48
+        }
+    ],
+    "marge_initiale_pct": 1.80
+}

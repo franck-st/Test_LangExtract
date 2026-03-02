@@ -1,0 +1,64 @@
+{
+  "contrat": "mal_mis_en_page",
+  "modele": "gemini-3-flash-preview",
+  "score": 100.0,
+  "duree_secondes": 181.7,
+  "extractions": [
+    {
+      "extraction_class": "nom_projet",
+      "extraction_text": "BORÉAL",
+      "attributes": {}
+    },
+    {
+      "extraction_class": "emprunteur",
+      "extraction_text": "NORD ATELIERS SAS",
+      "attributes": {}
+    },
+    {
+      "extraction_class": "agent",
+      "extraction_text": "BANQUE DES CIMES S.A.",
+      "attributes": {}
+    },
+    {
+      "extraction_class": "facilite",
+      "extraction_text": "une ligne de crédit (la \"Ligne Boréale\") d'un montant principal de 300 000 EUR. Maturité : 54 mois après la Date de Signature.",
+      "attributes": {
+        "nom": "Ligne Boréale",
+        "montant": "300 000",
+        "devise": "EUR",
+        "type": "ligne de crédit",
+        "maturite_mois": "54"
+      }
+    },
+    {
+      "extraction_class": "marge_initiale",
+      "extraction_text": "2,60%",
+      "attributes": {
+        "valeur": "2,60"
+      }
+    },
+    {
+      "extraction_class": "covenant_levier",
+      "extraction_text": "4,25:1 pour l'exercice clos au 31 décembre 2026",
+      "attributes": {
+        "annee": "2026",
+        "ratio": "4,25:1"
+      }
+    },
+    {
+      "extraction_class": "covenant_couverture",
+      "extraction_text": "3,25:1",
+      "attributes": {
+        "ratio": "3,25:1"
+      }
+    },
+    {
+      "extraction_class": "seuil_defaut_croise",
+      "extraction_text": "150 000 EUR",
+      "attributes": {
+        "montant": "150000",
+        "devise": "EUR"
+      }
+    }
+  ]
+}

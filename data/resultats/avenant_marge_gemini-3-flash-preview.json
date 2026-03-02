@@ -1,0 +1,37 @@
+{
+  "contrat": "avenant_marge",
+  "modele": "gemini-3-flash-preview",
+  "score": 100.0,
+  "duree_secondes": 9.96,
+  "extractions": [
+    {
+      "extraction_class": "nom_projet",
+      "extraction_text": "HÉLICE",
+      "attributes": {}
+    },
+    {
+      "extraction_class": "emprunteur",
+      "extraction_text": "INDUSTRIE X-SUD SAS",
+      "attributes": {}
+    },
+    {
+      "extraction_class": "agent",
+      "extraction_text": "CRÉDIT AGRICOLE S.A.",
+      "attributes": {}
+    },
+    {
+      "extraction_class": "facilite",
+      "extraction_text": "Tranche A",
+      "attributes": {
+        "nom": "Tranche A"
+      }
+    },
+    {
+      "extraction_class": "marge_initiale",
+      "extraction_text": "2,95% l'an",
+      "attributes": {
+        "valeur": "2.95"
+      }
+    }
+  ]
+}

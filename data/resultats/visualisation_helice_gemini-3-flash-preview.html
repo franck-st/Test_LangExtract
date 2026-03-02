@@ -1,0 +1,239 @@
+<style>
+.lx-highlight { position: relative; border-radius:3px; padding:1px 2px;}
+.lx-highlight .lx-tooltip {
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.2s ease-in-out;
+  background: #333;
+  color: #fff;
+  text-align: left;
+  border-radius: 4px;
+  padding: 6px 8px;
+  position: absolute;
+  z-index: 1000;
+  bottom: 125%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  max-width: 240px;
+  white-space: normal;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+.lx-highlight:hover .lx-tooltip { visibility: visible; opacity:1; }
+.lx-animated-wrapper { max-width: 100%; font-family: Arial, sans-serif; }
+.lx-controls {
+  background: #fafafa; border: 1px solid #90caf9; border-radius: 8px;
+  padding: 12px; margin-bottom: 16px;
+}
+.lx-button-row {
+  display: flex; justify-content: center; gap: 8px; margin-bottom: 12px;
+}
+.lx-control-btn {
+  background: #4285f4; color: white; border: none; border-radius: 4px;
+  padding: 8px 16px; cursor: pointer; font-size: 13px; font-weight: 500;
+  transition: background-color 0.2s;
+}
+.lx-control-btn:hover { background: #3367d6; }
+.lx-progress-container {
+  margin-bottom: 8px;
+}
+.lx-progress-slider {
+  width: 100%; margin: 0; appearance: none; height: 6px;
+  background: #ddd; border-radius: 3px; outline: none;
+}
+.lx-progress-slider::-webkit-slider-thumb {
+  appearance: none; width: 18px; height: 18px; background: #4285f4;
+  border-radius: 50%; cursor: pointer;
+}
+.lx-progress-slider::-moz-range-thumb {
+  width: 18px; height: 18px; background: #4285f4; border-radius: 50%;
+  cursor: pointer; border: none;
+}
+.lx-status-text {
+  text-align: center; font-size: 12px; color: #666; margin-top: 4px;
+}
+.lx-text-window {
+  font-family: monospace; white-space: pre-wrap; border: 1px solid #90caf9;
+  padding: 12px; max-height: 260px; overflow-y: auto; margin-bottom: 12px;
+  line-height: 1.6;
+}
+.lx-attributes-panel {
+  background: #fafafa; border: 1px solid #90caf9; border-radius: 6px;
+  padding: 8px 10px; margin-top: 8px; font-size: 13px;
+}
+.lx-current-highlight {
+  border-bottom: 4px solid #ff4444;
+  font-weight: bold;
+  animation: lx-pulse 1s ease-in-out;
+}
+@keyframes lx-pulse {
+  0% { text-decoration-color: #ff4444; }
+  50% { text-decoration-color: #ff0000; }
+  100% { text-decoration-color: #ff4444; }
+}
+.lx-legend {
+  font-size: 12px; margin-bottom: 8px;
+  padding-bottom: 8px; border-bottom: 1px solid #e0e0e0;
+}
+.lx-label {
+  display: inline-block;
+  padding: 2px 4px;
+  border-radius: 3px;
+  margin-right: 4px;
+  color: #000;
+}
+.lx-attr-key {
+  font-weight: 600;
+  color: #1565c0;
+  letter-spacing: 0.3px;
+}
+.lx-attr-value {
+  font-weight: 400;
+  opacity: 0.85;
+  letter-spacing: 0.2px;
+}
+
+/* Add optimizations with larger fonts and better readability for GIFs */
+.lx-gif-optimized .lx-text-window { font-size: 16px; line-height: 1.8; }
+.lx-gif-optimized .lx-attributes-panel { font-size: 15px; }
+.lx-gif-optimized .lx-current-highlight { text-decoration-thickness: 4px; }
+</style>
+    <div class="lx-animated-wrapper lx-gif-optimized">
+      <div class="lx-attributes-panel">
+        <div class="lx-legend">Highlights Legend: <span class="lx-label" style="background-color:#D2E3FC;">agent</span> <span class="lx-label" style="background-color:#C8E6C9;">covenant_couverture</span> <span class="lx-label" style="background-color:#FEF0C3;">covenant_levier</span> <span class="lx-label" style="background-color:#F9DEDC;">emprunteur</span> <span class="lx-label" style="background-color:#FFDDBE;">facilite</span> <span class="lx-label" style="background-color:#EADDFF;">marge_initiale</span> <span class="lx-label" style="background-color:#C4E9E4;">nom_projet</span> <span class="lx-label" style="background-color:#FCE4EC;">plafond_retraitements</span> <span class="lx-label" style="background-color:#E8EAED;">seuil_defaut_croise</span></div>
+        <div id="attributesContainer"></div>
+      </div>
+      <div class="lx-text-window" id="textWindow">
+        CONTRAT DE CRÉDIT MULTI-TRANCHES - PROJET &quot;<span class="lx-highlight lx-current-highlight" data-idx="0" style="background-color:#C4E9E4;">HÉLICE</span>&quot;
+DATE : 17 Février 2026
+
+ENTRE :
+(1) <span class="lx-highlight" data-idx="1" style="background-color:#F9DEDC;">INDUSTRIE X-SUD SAS</span> (l&#x27;&quot;Emprunteur&quot;), société par actions simplifiée au capital de 10.000.000 EUR.
+(2) <span class="lx-highlight" data-idx="2" style="background-color:#D2E3FC;">CRÉDIT AGRICOLE S.A.</span> (l&#x27;&quot;Agent de la Facilité&quot;).
+(3) UN SYNDICAT DE PRÊTEURS (les &quot;Institutions Financières&quot;).
+
+--------------------------------------------------------------------------------
+SECTION 1 : LES DISPONIBILITÉS
+
+1.1 Structure des Crédits
+L&#x27;Agent met à disposition de l&#x27;Emprunteur deux lignes de crédit distinctes :
+(a) <span class="lx-highlight" data-idx="3" style="background-color:#FFDDBE;">Une Facilité de Prêt à Terme (la &quot;Tranche A&quot;) d&#x27;un montant principal de deux cent cinquante millions d&#x27;euros (250 000 000 EUR).</span>
+(b) <span class="lx-highlight" data-idx="4" style="background-color:#FFDDBE;">Une Facilité de Crédit Renouvelable (la &quot;RCF&quot; ou &quot;Tranche B&quot;) d&#x27;un montant de soixante-quinze millions de dollars américains (75 000 000 USD).</span>
+
+1.2 Utilisation des fonds
+La Tranche A est strictement réservée au refinancement de la dette existante et au financement du Besoin en Fonds de Roulement (BFR). <span class="lx-highlight" data-idx="5" style="background-color:#FFDDBE;">La Tranche B pourra être utilisée pour des acquisitions externes ou pour les besoins généraux du groupe.</span>
+
+1.3 Dates de Maturité
+Nonobstant toute disposition contraire, les dates de remboursement final sont :
+- <span class="lx-highlight" data-idx="6" style="background-color:#FFDDBE;">Pour la Tranche A : 84 mois révolus après la Date de Signature du présent contrat.</span>
+- <span class="lx-highlight" data-idx="7" style="background-color:#FFDDBE;">Pour la Tranche B : 60 mois révolus après la Date de Signature.</span>
+
+--------------------------------------------------------------------------------
+SECTION 2 : TAUX ET MARGES (RATCHET)
+
+2.1 Calcul de l&#x27;Intérêt
+Le taux est composé de l&#x27;EURIBOR (ou SOFR pour la Tranche B) + une Marge variable.
+
+2.2 Grille de Marge (Leverage Grid)
+La Marge initiale applicable à la Tranche A est fixée à <span class="lx-highlight" data-idx="8" style="background-color:#EADDFF;">3,25% l&#x27;an</span>. Elle sera révisée trimestriellement sur la base du certificat de conformité selon le ratio de Levier (Dette Nette / EBITDA) :
+- Si Ratio &gt; 4.50x : 3,25%
+- Si 3.50x &lt; Ratio &lt;= 4.50x : 2,75%
+- Si Ratio &lt;= 3.50x : 2,25%
+
+--------------------------------------------------------------------------------
+SECTION 3 : ENGAGEMENTS FINANCIERS (COVENANTS)
+
+3.1 Définition de l&#x27;EBITDA Consolidé
+L&#x27;EBITDA est calculé comme le résultat net avant impôts, dotations aux amortissements et frais financiers. Il est expressément convenu que l&#x27;EBITDA pourra être retraité des éléments non-récurrents et des coûts de restructuration, sous réserve que ces retraitements n&#x27;excèdent pas, au total, un plafond de <span class="lx-highlight" data-idx="9" style="background-color:#FCE4EC;">15%</span> de l&#x27;EBITDA brut avant lesdits retraitements.
+
+3.2 Ratios à respecter
+L&#x27;Emprunteur s&#x27;engage à ce que :
+(a) Levier Financier : Le ratio Dette/EBITDA ne dépasse pas <span class="lx-highlight" data-idx="10" style="background-color:#FEF0C3;">4.50:1 pour l&#x27;exercice clos au 31 décembre 2026</span>, puis <span class="lx-highlight" data-idx="11" style="background-color:#FEF0C3;">4.00:1 à compter du 1er janvier 2027</span>.
+(b) Couverture des Intérêts : Le ratio EBITDA / Frais Financiers soit à tout moment supérieur à <span class="lx-highlight" data-idx="12" style="background-color:#C8E6C9;">4.00:1</span>.
+
+--------------------------------------------------------------------------------
+SECTION 4 : CAS DE DÉFAUT CROISÉ (CROSS DEFAULT)
+
+Un Cas de Défaut survient si l&#x27;Emprunteur ou l&#x27;une de ses Filiales Significatives ne paie pas à l&#x27;échéance une dette financière externe, à condition que le montant agrégé de telles dettes dépasse le seuil de <span class="lx-highlight" data-idx="13" style="background-color:#E8EAED;">dix millions d&#x27;euros (10 000 000 EUR)</span> ou son équivalent dans toute autre devise.
+      </div>
+      <div class="lx-controls">
+        <div class="lx-button-row">
+          <button class="lx-control-btn" onclick="playPause()">▶️ Play</button>
+          <button class="lx-control-btn" onclick="prevExtraction()">⏮ Previous</button>
+          <button class="lx-control-btn" onclick="nextExtraction()">⏭ Next</button>
+        </div>
+        <div class="lx-progress-container">
+          <input type="range" id="progressSlider" class="lx-progress-slider"
+                 min="0" max="13" value="0"
+                 onchange="jumpToExtraction(this.value)">
+        </div>
+        <div class="lx-status-text">
+          Entity <span id="entityInfo">1/14</span> |
+          Pos <span id="posInfo">[43-49]</span>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function() {
+        const extractions = [{"index": 0, "class": "nom_projet", "text": "H\u00c9LICE", "color": "#C4E9E4", "startPos": 43, "endPos": 49, "beforeText": "CONTRAT DE CR\u00c9DIT MULTI-TRANCHES - PROJET &quot;", "extractionText": "H\u00c9LICE", "afterText": "&quot;\nDATE : 17 F\u00e9vrier 2026\n\nENTRE :\n(1) INDUSTRIE X-SUD SAS (l&#x27;&quot;Emprunteur&quot;), soci\u00e9t\u00e9 par actions simplifi\u00e9e au capital de 10.000.000 EUR.\n(2) CR\u00c9DIT AG", "attributesHtml": "<div><strong>class:</strong> nom_projet</div><div><strong>attributes:</strong> {}</div>"}, {"index": 1, "class": "emprunteur", "text": "INDUSTRIE X-SUD SAS", "color": "#F9DEDC", "startPos": 87, "endPos": 106, "beforeText": "CONTRAT DE CR\u00c9DIT MULTI-TRANCHES - PROJET &quot;H\u00c9LICE&quot;\nDATE : 17 F\u00e9vrier 2026\n\nENTRE :\n(1) ", "extractionText": "INDUSTRIE X-SUD SAS", "afterText": " (l&#x27;&quot;Emprunteur&quot;), soci\u00e9t\u00e9 par actions simplifi\u00e9e au capital de 10.000.000 EUR.\n(2) CR\u00c9DIT AGRICOLE S.A. (l&#x27;&quot;Agent de la Facilit\u00e9&quot;).\n(3) UN SYNDICAT D", "attributesHtml": "<div><strong>class:</strong> emprunteur</div><div><strong>attributes:</strong> {}</div>"}, {"index": 2, "class": "agent", "text": "CR\u00c9DIT AGRICOLE S.A.", "color": "#D2E3FC", "startPos": 190, "endPos": 210, "beforeText": "T &quot;H\u00c9LICE&quot;\nDATE : 17 F\u00e9vrier 2026\n\nENTRE :\n(1) INDUSTRIE X-SUD SAS (l&#x27;&quot;Emprunteur&quot;), soci\u00e9t\u00e9 par actions simplifi\u00e9e au capital de 10.000.000 EUR.\n(2) ", "extractionText": "CR\u00c9DIT AGRICOLE S.A.", "afterText": " (l&#x27;&quot;Agent de la Facilit\u00e9&quot;).\n(3) UN SYNDICAT DE PR\u00caTEURS (les &quot;Institutions Financi\u00e8res&quot;).\n\n----------------------------------------------------------", "attributesHtml": "<div><strong>class:</strong> agent</div><div><strong>attributes:</strong> {}</div>"}, {"index": 3, "class": "facilite", "text": "Une Facilit\u00e9 de Pr\u00eat \u00e0 Terme (la \"Tranche A\") d'un montant principal de deux cent cinquante millions d'euros (250 000 000 EUR).", "color": "#FFDDBE", "startPos": 522, "endPos": 649, "beforeText": "----------\nSECTION 1 : LES DISPONIBILIT\u00c9S\n\n1.1 Structure des Cr\u00e9dits\nL&#x27;Agent met \u00e0 disposition de l&#x27;Emprunteur deux lignes de cr\u00e9dit distinctes :\n(a) ", "extractionText": "Une Facilit\u00e9 de Pr\u00eat \u00e0 Terme (la &quot;Tranche A&quot;) d&#x27;un montant principal de deux cent cinquante millions d&#x27;euros (250 000 000 EUR).", "afterText": "\n(b) Une Facilit\u00e9 de Cr\u00e9dit Renouvelable (la &quot;RCF&quot; ou &quot;Tranche B&quot;) d&#x27;un montant de soixante-quinze millions de dollars am\u00e9ricains (75 000 000 USD).\n\n1", "attributesHtml": "<div><strong>class:</strong> facilite</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">nom</span>: <span class=\"lx-attr-value\">Tranche A</span>, <span class=\"lx-attr-key\">montant</span>: <span class=\"lx-attr-value\">250 000 000</span>, <span class=\"lx-attr-key\">devise</span>: <span class=\"lx-attr-value\">EUR</span>, <span class=\"lx-attr-key\">type</span>: <span class=\"lx-attr-value\">Facilit\u00e9 de Pr\u00eat \u00e0 Terme</span>}</div>"}, {"index": 4, "class": "facilite", "text": "Une Facilit\u00e9 de Cr\u00e9dit Renouvelable (la \"RCF\" ou \"Tranche B\") d'un montant de soixante-quinze millions de dollars am\u00e9ricains (75 000 000 USD).", "color": "#FFDDBE", "startPos": 654, "endPos": 796, "beforeText": " distinctes :\n(a) Une Facilit\u00e9 de Pr\u00eat \u00e0 Terme (la &quot;Tranche A&quot;) d&#x27;un montant principal de deux cent cinquante millions d&#x27;euros (250 000 000 EUR).\n(b) ", "extractionText": "Une Facilit\u00e9 de Cr\u00e9dit Renouvelable (la &quot;RCF&quot; ou &quot;Tranche B&quot;) d&#x27;un montant de soixante-quinze millions de dollars am\u00e9ricains (75 000 000 USD).", "afterText": "\n\n1.2 Utilisation des fonds\nLa Tranche A est strictement r\u00e9serv\u00e9e au refinancement de la dette existante et au financement du Besoin en Fonds de Roule", "attributesHtml": "<div><strong>class:</strong> facilite</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">nom</span>: <span class=\"lx-attr-value\">Tranche B</span>, <span class=\"lx-attr-key\">montant</span>: <span class=\"lx-attr-value\">75 000 000</span>, <span class=\"lx-attr-key\">devise</span>: <span class=\"lx-attr-value\">USD</span>, <span class=\"lx-attr-key\">type</span>: <span class=\"lx-attr-value\">Facilit\u00e9 de Cr\u00e9dit Renouvelable</span>}</div>"}, {"index": 5, "class": "facilite", "text": "La Tranche B pourra \u00eatre utilis\u00e9e pour des acquisitions externes ou pour les besoins g\u00e9n\u00e9raux du groupe.", "color": "#FFDDBE", "startPos": 958, "endPos": 1062, "beforeText": "ation des fonds\nLa Tranche A est strictement r\u00e9serv\u00e9e au refinancement de la dette existante et au financement du Besoin en Fonds de Roulement (BFR). ", "extractionText": "La Tranche B pourra \u00eatre utilis\u00e9e pour des acquisitions externes ou pour les besoins g\u00e9n\u00e9raux du groupe.", "afterText": "\n\n1.3 Dates de Maturit\u00e9\nNonobstant toute disposition contraire, les dates de remboursement final sont :\n- Pour la Tranche A : 84 mois r\u00e9volus apr\u00e8s la", "attributesHtml": "<div><strong>class:</strong> facilite</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">nom</span>: <span class=\"lx-attr-value\">Tranche B</span>, <span class=\"lx-attr-key\">type</span>: <span class=\"lx-attr-value\">acquisitions externes ou pour les besoins g\u00e9n\u00e9raux du groupe</span>}</div>"}, {"index": 6, "class": "facilite", "text": "Pour la Tranche A : 84 mois r\u00e9volus apr\u00e8s la Date de Signature du pr\u00e9sent contrat.", "color": "#FFDDBE", "startPos": 1168, "endPos": 1250, "beforeText": "rnes ou pour les besoins g\u00e9n\u00e9raux du groupe.\n\n1.3 Dates de Maturit\u00e9\nNonobstant toute disposition contraire, les dates de remboursement final sont :\n- ", "extractionText": "Pour la Tranche A : 84 mois r\u00e9volus apr\u00e8s la Date de Signature du pr\u00e9sent contrat.", "afterText": "\n- Pour la Tranche B : 60 mois r\u00e9volus apr\u00e8s la Date de Signature.\n\n--------------------------------------------------------------------------------\nS", "attributesHtml": "<div><strong>class:</strong> facilite</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">nom</span>: <span class=\"lx-attr-value\">Tranche A</span>, <span class=\"lx-attr-key\">maturite_mois</span>: <span class=\"lx-attr-value\">84</span>}</div>"}, {"index": 7, "class": "facilite", "text": "Pour la Tranche B : 60 mois r\u00e9volus apr\u00e8s la Date de Signature.", "color": "#FFDDBE", "startPos": 1253, "endPos": 1316, "beforeText": "disposition contraire, les dates de remboursement final sont :\n- Pour la Tranche A : 84 mois r\u00e9volus apr\u00e8s la Date de Signature du pr\u00e9sent contrat.\n- ", "extractionText": "Pour la Tranche B : 60 mois r\u00e9volus apr\u00e8s la Date de Signature.", "afterText": "\n\n--------------------------------------------------------------------------------\nSECTION 2 : TAUX ET MARGES (RATCHET)\n\n2.1 Calcul de l&#x27;Int\u00e9r\u00eat\nLe ta", "attributesHtml": "<div><strong>class:</strong> facilite</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">nom</span>: <span class=\"lx-attr-value\">Tranche B</span>, <span class=\"lx-attr-key\">maturite_mois</span>: <span class=\"lx-attr-value\">60</span>}</div>"}, {"index": 8, "class": "marge_initiale", "text": "3,25% l'an", "color": "#EADDFF", "startPos": 1637, "endPos": 1647, "beforeText": "URIBOR (ou SOFR pour la Tranche B) + une Marge variable.\n\n2.2 Grille de Marge (Leverage Grid)\nLa Marge initiale applicable \u00e0 la Tranche A est fix\u00e9e \u00e0 ", "extractionText": "3,25% l&#x27;an", "afterText": ". Elle sera r\u00e9vis\u00e9e trimestriellement sur la base du certificat de conformit\u00e9 selon le ratio de Levier (Dette Nette / EBITDA) :\n- Si Ratio &gt; 4.50x : 3", "attributesHtml": "<div><strong>class:</strong> marge_initiale</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">valeur</span>: <span class=\"lx-attr-value\">3.25</span>}</div>"}, {"index": 9, "class": "plafond_retraitements", "text": "15%", "color": "#FCE4EC", "startPos": 2338, "endPos": 2341, "beforeText": "\u00eatre retrait\u00e9 des \u00e9l\u00e9ments non-r\u00e9currents et des co\u00fbts de restructuration, sous r\u00e9serve que ces retraitements n&#x27;exc\u00e8dent pas, au total, un plafond de ", "extractionText": "15%", "afterText": " de l&#x27;EBITDA brut avant lesdits retraitements.\n\n3.2 Ratios \u00e0 respecter\nL&#x27;Emprunteur s&#x27;engage \u00e0 ce que :\n(a) Levier Financier : Le ratio Dette/EBITDA n", "attributesHtml": "<div><strong>class:</strong> plafond_retraitements</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">valeur</span>: <span class=\"lx-attr-value\">15</span>}</div>"}, {"index": 10, "class": "covenant_levier", "text": "4.50:1 pour l'exercice clos au 31 d\u00e9cembre 2026", "color": "#FEF0C3", "startPos": 2505, "endPos": 2552, "beforeText": "rut avant lesdits retraitements.\n\n3.2 Ratios \u00e0 respecter\nL&#x27;Emprunteur s&#x27;engage \u00e0 ce que :\n(a) Levier Financier : Le ratio Dette/EBITDA ne d\u00e9passe pas ", "extractionText": "4.50:1 pour l&#x27;exercice clos au 31 d\u00e9cembre 2026", "afterText": ", puis 4.00:1 \u00e0 compter du 1er janvier 2027.\n(b) Couverture des Int\u00e9r\u00eats : Le ratio EBITDA / Frais Financiers soit \u00e0 tout moment sup\u00e9rieur \u00e0 4.00:1.\n\n", "attributesHtml": "<div><strong>class:</strong> covenant_levier</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">annee</span>: <span class=\"lx-attr-value\">2026</span>, <span class=\"lx-attr-key\">ratio</span>: <span class=\"lx-attr-value\">4.50</span>}</div>"}, {"index": 11, "class": "covenant_levier", "text": "4.00:1 \u00e0 compter du 1er janvier 2027", "color": "#FEF0C3", "startPos": 2559, "endPos": 2595, "beforeText": "er\nL&#x27;Emprunteur s&#x27;engage \u00e0 ce que :\n(a) Levier Financier : Le ratio Dette/EBITDA ne d\u00e9passe pas 4.50:1 pour l&#x27;exercice clos au 31 d\u00e9cembre 2026, puis ", "extractionText": "4.00:1 \u00e0 compter du 1er janvier 2027", "afterText": ".\n(b) Couverture des Int\u00e9r\u00eats : Le ratio EBITDA / Frais Financiers soit \u00e0 tout moment sup\u00e9rieur \u00e0 4.00:1.\n\n-------------------------------------------", "attributesHtml": "<div><strong>class:</strong> covenant_levier</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">annee</span>: <span class=\"lx-attr-value\">2027</span>, <span class=\"lx-attr-key\">ratio</span>: <span class=\"lx-attr-value\">4.00</span>}</div>"}, {"index": 12, "class": "covenant_couverture", "text": "4.00:1", "color": "#C8E6C9", "startPos": 2693, "endPos": 2699, "beforeText": "mbre 2026, puis 4.00:1 \u00e0 compter du 1er janvier 2027.\n(b) Couverture des Int\u00e9r\u00eats : Le ratio EBITDA / Frais Financiers soit \u00e0 tout moment sup\u00e9rieur \u00e0 ", "extractionText": "4.00:1", "afterText": ".\n\n--------------------------------------------------------------------------------\nSECTION 4 : CAS DE D\u00c9FAUT CROIS\u00c9 (CROSS DEFAULT)\n\nUn Cas de D\u00e9faut", "attributesHtml": "<div><strong>class:</strong> covenant_couverture</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">ratio</span>: <span class=\"lx-attr-value\">4.00</span>}</div>"}, {"index": 13, "class": "seuil_defaut_croise", "text": "dix millions d'euros (10 000 000 EUR)", "color": "#E8EAED", "startPos": 3041, "endPos": 3078, "beforeText": "Filiales Significatives ne paie pas \u00e0 l&#x27;\u00e9ch\u00e9ance une dette financi\u00e8re externe, \u00e0 condition que le montant agr\u00e9g\u00e9 de telles dettes d\u00e9passe le seuil de ", "extractionText": "dix millions d&#x27;euros (10 000 000 EUR)", "afterText": " ou son \u00e9quivalent dans toute autre devise.", "attributesHtml": "<div><strong>class:</strong> seuil_defaut_croise</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">montant</span>: <span class=\"lx-attr-value\">10000000</span>, <span class=\"lx-attr-key\">devise</span>: <span class=\"lx-attr-value\">EUR</span>}</div>"}];
+        let currentIndex = 0;
+        let isPlaying = false;
+        let animationInterval = null;
+        let animationSpeed = 1.0;
+
+        function updateDisplay() {
+          const extraction = extractions[currentIndex];
+          if (!extraction) return;
+
+          document.getElementById('attributesContainer').innerHTML = extraction.attributesHtml;
+          document.getElementById('entityInfo').textContent = (currentIndex + 1) + '/' + extractions.length;
+          document.getElementById('posInfo').textContent = '[' + extraction.startPos + '-' + extraction.endPos + ']';
+          document.getElementById('progressSlider').value = currentIndex;
+
+          const playBtn = document.querySelector('.lx-control-btn');
+          if (playBtn) playBtn.textContent = isPlaying ? '⏸ Pause' : '▶️ Play';
+
+          const prevHighlight = document.querySelector('.lx-text-window .lx-current-highlight');
+          if (prevHighlight) prevHighlight.classList.remove('lx-current-highlight');
+          const currentSpan = document.querySelector('.lx-text-window span[data-idx="' + currentIndex + '"]');
+          if (currentSpan) {
+            currentSpan.classList.add('lx-current-highlight');
+            currentSpan.scrollIntoView({block: 'center', behavior: 'smooth'});
+          }
+        }
+
+        function nextExtraction() {
+          currentIndex = (currentIndex + 1) % extractions.length;
+          updateDisplay();
+        }
+
+        function prevExtraction() {
+          currentIndex = (currentIndex - 1 + extractions.length) % extractions.length;
+          updateDisplay();
+        }
+
+        function jumpToExtraction(index) {
+          currentIndex = parseInt(index);
+          updateDisplay();
+        }
+
+        function playPause() {
+          if (isPlaying) {
+            clearInterval(animationInterval);
+            isPlaying = false;
+          } else {
+            animationInterval = setInterval(nextExtraction, animationSpeed * 1000);
+            isPlaying = true;
+          }
+          updateDisplay();
+        }
+
+        window.playPause = playPause;
+        window.nextExtraction = nextExtraction;
+        window.prevExtraction = prevExtraction;
+        window.jumpToExtraction = jumpToExtraction;
+
+        updateDisplay();
+      })();
+    </script>

@@ -1,0 +1,41 @@
+{
+  "contrat": "pret_simple",
+  "modele": "gemini-3-flash-preview",
+  "score": 100.0,
+  "duree_secondes": 9.27,
+  "extractions": [
+    {
+      "extraction_class": "nom_projet",
+      "extraction_text": "NOUVEL ATELIER",
+      "attributes": {}
+    },
+    {
+      "extraction_class": "emprunteur",
+      "extraction_text": "MENUISERIE BERTHOUD SAS",
+      "attributes": {}
+    },
+    {
+      "extraction_class": "agent",
+      "extraction_text": "BANQUE VERTE ATLANTIQUE S.A.",
+      "attributes": {}
+    },
+    {
+      "extraction_class": "facilite",
+      "extraction_text": "Prêt Unique d'un montant principal de 120 000 EUR (cent vingt mille euros)",
+      "attributes": {
+        "nom": "Prêt Unique",
+        "montant": "120000",
+        "devise": "EUR",
+        "type": "prêt amortissable",
+        "maturite_mois": "48"
+      }
+    },
+    {
+      "extraction_class": "marge_initiale",
+      "extraction_text": "1,80%",
+      "attributes": {
+        "valeur": "1.80"
+      }
+    }
+  ]
+}

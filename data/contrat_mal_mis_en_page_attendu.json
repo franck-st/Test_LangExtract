@@ -1,0 +1,23 @@
+{
+    "nom_projet": "BORÉAL",
+    "emprunteur": "NORD ATELIERS SAS",
+    "agent": "BANQUE DES CIMES S.A.",
+    "facilites": [
+        {
+            "nom": "Ligne Boréale",
+            "montant": 300000,
+            "devise": "EUR",
+            "type": "Ligne de crédit",
+            "maturite_mois": 54
+        }
+    ],
+    "marge_initiale_pct": 2.60,
+    "covenants": {
+        "levier_max_2026": 4.25,
+        "couverture_interets_min": 3.25
+    },
+    "seuil_defaut_croise": {
+        "montant": 150000,
+        "devise": "EUR"
+    }
+}

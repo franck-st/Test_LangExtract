@@ -15,10 +15,12 @@ import sys
 import textwrap
 import time
 
+from dotenv import load_dotenv
+
 import langextract as lx
 from langextract.core import exceptions as lx_exceptions
 
-from utils import compare_json
+from utils import compare_json, ajouter_facilite
 
 # ---------------------------------------------------------------------------
 # Fonctions utilitaires
@@ -80,14 +82,16 @@ DATA_DIR = os.path.join(os.path.dirname(__file__), "data")
 INPUT_FILE = os.path.join(DATA_DIR, "test_datas.txt")
 EXPECTED_FILE = os.path.join(DATA_DIR, "correct_outputs.json")
 
-API_KEY = "xxx"
+# On charge la clé API depuis le fichier .env, jamais en dur dans le code
+load_dotenv()
+API_KEY = os.environ.get("LANGEXTRACT_API_KEY") or os.environ.get("GEMINI_API_KEY")
 MODEL_ID = os.environ.get("LANGEXTRACT_MODEL", "gemini-2.5-flash")
 
 MAX_RETRIES = 3
 RETRY_WAIT_SECONDS = 60
 
 if not API_KEY:
-    sys.exit("❌  Variable d'environnement LANGEXTRACT_API_KEY (ou GEMINI_API_KEY) non définie.")
+    sys.exit("❌  Clé API manquante : définis LANGEXTRACT_API_KEY dans le fichier .env (ou GEMINI_API_KEY).")
 
 # ---------------------------------------------------------------------------
 # Chargement des données
@@ -295,7 +299,8 @@ for i, ext in enumerate(result.extractions):
             "type": attrs.get("type", ""),
             "maturite_mois": maturite,
         }
-        predicted_output["facilites"].append(fac)
+        # On fusionne les tranches du même nom au lieu de les empiler
+        ajouter_facilite(predicted_output["facilites"], fac)
 
     elif cls == "marge_initiale":
         val = _to_number(attrs.get("valeur"))
@@ -410,122 +415,3 @@ elif final_score >= 70:
 else:
     print("❌  Test ÉCHOUÉ (score < 70)")
     sys.exit(1)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-# -------------------- version 2 --------------------------------------
-# #!/usr/bin/env python3
-# """Benchmark LangExtract v1.1.1 — Extraction de contrat de crédit."""
-
-# import json, os, sys, time, re
-# import langextract as lx
-# from langextract.core import exceptions as lx_exceptions
-# from utils import compare_json
-
-# # --- Config ---
-# DATA_DIR = os.path.join(os.path.dirname(__file__), "data")
-# API_KEY = "xxx"
-# MODEL_ID = os.environ.get("LANGEXTRACT_MODEL", "gemini-2.0-flash")
-
-# if not API_KEY:
-#     sys.exit("❌ LANGEXTRACT_API_KEY ou GEMINI_API_KEY non définie.")
-
-# # --- Chargement ---
-# with open(os.path.join(DATA_DIR, "test_datas.txt"), encoding="utf-8") as f:
-#     raw_text = f.read()
-# with open(os.path.join(DATA_DIR, "correct_outputs.json"), encoding="utf-8") as f:
-#     expected = json.load(f)
-
-# # --- Prompt : on demande un JSON complet directement ---
-# PROMPT = """Extrais du contrat de crédit un JSON avec exactement cette structure :
-# {"nom_projet","emprunteur","agent","facilites":[{"nom","montant"(int),"devise","type","maturite_mois"(int)}],
-# "marge_initiale_pct"(float),"covenants":{"levier_max_2026","levier_max_2027",
-# "couverture_interets_min","plafond_retraitements_ebitda_pct"},"seuil_defaut_croise":{"montant"(int),"devise"}}
-# Retourne UNIQUEMENT le JSON brut, sans commentaire ni markdown."""
-
-# EXAMPLE_TEXT = ('CONTRAT — PROJET "ALPHA"\nEmprunteur : ACME Corp. Agent : BNP S.A.\n'
-#     'Tranche A : 100M EUR, Prêt à Terme, 60 mois. Marge : 2.50%.\n'
-#     'Levier max 2026: 5.0:1, 2027: 4.5:1. Couverture min: 3.0:1. Plafond EBITDA: 10%.\n'
-#     'Seuil défaut croisé : 5M EUR.')
-# EXAMPLE_JSON = json.dumps({"nom_projet":"ALPHA","emprunteur":"ACME Corp.","agent":"BNP S.A.",
-#     "facilites":[{"nom":"Tranche A","montant":100000000,"devise":"EUR","type":"Prêt à Terme","maturite_mois":60}],
-#     "marge_initiale_pct":2.5,"covenants":{"levier_max_2026":5.0,"levier_max_2027":4.5,
-#     "couverture_interets_min":3.0,"plafond_retraitements_ebitda_pct":10.0},
-#     "seuil_defaut_croise":{"montant":5000000,"devise":"EUR"}}, ensure_ascii=False)
-
-# examples = [lx.data.ExampleData(text=EXAMPLE_TEXT, extractions=[
-#     lx.data.Extraction(extraction_class="contrat", extraction_text=EXAMPLE_TEXT, attributes={"json": EXAMPLE_JSON})
-# ])]
-
-# # --- Extraction avec retry ---
-# print(f"{'='*60}\n  LangExtract v1.1.1 — Benchmark ({MODEL_ID})\n{'='*60}")
-# result, elapsed = None, 0.0
-# for attempt in range(1, 4):
-#     print(f"\n⏳ Tentative {attempt}/3 …")
-#     t0 = time.time()
-#     try:
-#         result = lx.extract(text_or_documents=raw_text, prompt_description=PROMPT,
-#             examples=examples, model_id=MODEL_ID, api_key=API_KEY, extraction_passes=1)
-#         elapsed = time.time() - t0
-#         print(f"✅ Extraction en {elapsed:.2f}s")
-#         break
-#     except lx_exceptions.InferenceRuntimeError as e:
-#         if "429" in str(e) and attempt < 3:
-#             print(f"⚠️  Rate-limit. Attente 60s …"); time.sleep(60)
-#         else:
-#             sys.exit(f"❌ Erreur : {e}")
-
-# if not result:
-#     sys.exit("❌ Aucun résultat.")
-
-# # --- Parsing du JSON depuis les extractions ---
-# predicted = None
-# for ext in result.extractions:
-#     # Chercher le JSON dans les attributs d'abord, puis dans le texte
-#     raw = ext.attributes.get("json", ext.extraction_text).strip()
-#     raw = re.sub(r"^```\w*\n?|```$", "", raw).strip()  # nettoyage markdown
-#     try:
-#         predicted = json.loads(raw)
-#         break
-#     except json.JSONDecodeError:
-#         continue
-
-# if not predicted:
-#     print("📋 Extractions reçues :")
-#     for i, e in enumerate(result.extractions):
-#         print(f"  [{i}] {e.extraction_class}: {e.extraction_text[:120]}")
-#         if e.attributes: print(f"      attrs={e.attributes}")
-#     sys.exit("❌ JSON non parsable.")
-
-# # --- Benchmark ---
-# print(f"\n📄 JSON extrait :\n{json.dumps(predicted, ensure_ascii=False, indent=2)}")
-# score, details = compare_json(predicted, expected)
-
-# print(f"\n{'-'*60}\n{'Champ':<50} {'Attendu':<20} {'Prédit':<20} {'Score':>5}\n{'─'*95}")
-# for key, vt, vp, s in details:
-#     icon = "✅" if s == 1 else ("⚠️" if s > 0 else "❌")
-#     print(f" {icon} {key:<48} {str(vt)[:18]:<20} {str(vp)[:18]:<20} {s:>5.2f}")
-
-# ok = sum(1 for *_, s in details if s == 1)
-# print(f"\n{'='*60}\n  📊 SCORE : {score:.1f}/100  ({ok}/{len(details)} champs corrects, {elapsed:.2f}s)\n{'='*60}")
-
-# # --- Rapport ---
-# report = {"version": "1.1.1", "model": MODEL_ID, "time_s": round(elapsed,2),
-#     "score": round(score,2), "predicted": predicted, "expected": expected}
-# rpath = os.path.join(DATA_DIR, "benchmark_report.json")
-# with open(rpath, "w", encoding="utf-8") as f:
-#     json.dump(report, f, ensure_ascii=False, indent=2, default=str)
-# print(f"📁 Rapport : {rpath}")
-# sys.exit(0 if score >= 70 else 1)
