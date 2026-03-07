@@ -1,0 +1,31 @@
+{
+  "contrat": "pret_simple",
+  "modele": "direct-gemini-3-flash-preview",
+  "score": 97.84,
+  "duree_secondes": 9.0,
+  "predicted_output": {
+    "nom_projet": "NOUVEL ATELIER",
+    "emprunteur": "MENUISERIE BERTHOUD SAS",
+    "agent": "BANQUE VERTE ATLANTIQUE S.A.",
+    "facilites": [
+      {
+        "nom": "Prêt Unique",
+        "montant": 120000,
+        "devise": "EUR",
+        "type": "amortissable",
+        "maturite_mois": 48
+      }
+    ],
+    "marge_initiale_pct": 1.8,
+    "covenants": {
+      "levier_max_2026": null,
+      "levier_max_2027": null,
+      "couverture_interets_min": null,
+      "plafond_retraitements_ebitda_pct": null
+    },
+    "seuil_defaut_croise": {
+      "montant": null,
+      "devise": null
+    }
+  }
+}
