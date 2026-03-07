@@ -1,0 +1,36 @@
+{
+  "contrat": "pret_simple_pdf",
+  "modele": "gemini-3-flash-preview",
+  "score": 100.0,
+  "duree_secondes": 180.39,
+  "extractions": [
+    {
+      "extraction_class": "nom_projet",
+      "extraction_text": "NOUVEL ATELIER",
+      "attributes": {}
+    },
+    {
+      "extraction_class": "emprunteur",
+      "extraction_text": "MENUISERIE BERTHOUD SAS",
+      "attributes": {}
+    },
+    {
+      "extraction_class": "facilite",
+      "extraction_text": "Le Prêteur accorde à l'Emprunteur un prêt amortissable (le \"Prêt Unique\") d'un montant principal de 120 000 EUR (cent vingt mille euros), destiné au financement du nouvel atelier de production.",
+      "attributes": {
+        "nom": "Prêt Unique",
+        "montant": "120000",
+        "devise": "EUR",
+        "type": "prêt amortissable",
+        "maturite_mois": "48"
+      }
+    },
+    {
+      "extraction_class": "marge_initiale",
+      "extraction_text": "1,80%",
+      "attributes": {
+        "valeur": "1.8"
+      }
+    }
+  ]
+}
