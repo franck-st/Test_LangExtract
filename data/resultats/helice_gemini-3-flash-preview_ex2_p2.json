@@ -1,0 +1,113 @@
+{
+  "contrat": "helice",
+  "modele": "gemini-3-flash-preview",
+  "score": 84.6,
+  "duree_secondes": 210.52,
+  "extractions": [
+    {
+      "extraction_class": "nom_projet",
+      "extraction_text": "HÉLICE",
+      "attributes": {}
+    },
+    {
+      "extraction_class": "emprunteur",
+      "extraction_text": "INDUSTRIE X-SUD SAS",
+      "attributes": {}
+    },
+    {
+      "extraction_class": "agent",
+      "extraction_text": "CRÉDIT AGRICOLE S.A.",
+      "attributes": {}
+    },
+    {
+      "extraction_class": "facilite",
+      "extraction_text": "Une Facilité de Prêt à Terme (la \"Tranche A\") d'un montant principal de deux cent cinquante millions d'euros (250 000 000 EUR).",
+      "attributes": {
+        "nom": "Tranche A",
+        "montant": "250000000",
+        "devise": "EUR",
+        "type": "Facilité de Prêt à Terme"
+      }
+    },
+    {
+      "extraction_class": "facilite",
+      "extraction_text": "Une Facilité de Crédit Renouvelable (la \"RCF\" ou \"Tranche B\") d'un montant de soixante-quinze millions de dollars américains (75 000 000 USD).",
+      "attributes": {
+        "nom": "RCF / Tranche B",
+        "montant": "75000000",
+        "devise": "USD",
+        "type": "Facilité de Crédit Renouvelable"
+      }
+    },
+    {
+      "extraction_class": "facilite",
+      "extraction_text": "Pour la Tranche A : 84 mois révolus après la Date de Signature du présent contrat.",
+      "attributes": {
+        "nom": "Tranche A",
+        "maturite_mois": "84"
+      }
+    },
+    {
+      "extraction_class": "facilite",
+      "extraction_text": "Pour la Tranche B : 60 mois révolus après la Date de Signature.",
+      "attributes": {
+        "nom": "Tranche B",
+        "maturite_mois": "60"
+      }
+    },
+    {
+      "extraction_class": "marge_initiale",
+      "extraction_text": "3,25% l'an",
+      "attributes": {
+        "valeur": "3.25"
+      }
+    },
+    {
+      "extraction_class": "plafond_retraitements",
+      "extraction_text": "15%",
+      "attributes": {
+        "valeur": "15"
+      }
+    },
+    {
+      "extraction_class": "covenant_levier",
+      "extraction_text": "4.50:1 pour l'exercice clos au 31 décembre 2026",
+      "attributes": {
+        "annee": "2026",
+        "ratio": "4.50"
+      }
+    },
+    {
+      "extraction_class": "covenant_levier",
+      "extraction_text": "4.00:1 à compter du 1er janvier 2027",
+      "attributes": {
+        "annee": "2027",
+        "ratio": "4.00"
+      }
+    },
+    {
+      "extraction_class": "covenant_couverture",
+      "extraction_text": "4.00:1",
+      "attributes": {
+        "ratio": "4.00"
+      }
+    },
+    {
+      "extraction_class": "seuil_defaut_croise",
+      "extraction_text": "dix millions d'euros (10 000 000 EUR)",
+      "attributes": {
+        "montant": "10000000",
+        "devise": "EUR"
+      }
+    },
+    {
+      "extraction_class": "facilite",
+      "extraction_text": "La Tranche B pourra être utilisée pour des acquisitions externes ou pour les besoins généraux du groupe. ... Pour la Tranche B : 60 mois révolus après la Date de Signature.",
+      "attributes": {
+        "nom": "Tranche B",
+        "type": "acquisitions externes ou pour les besoins généraux du groupe",
+        "maturite_mois": "60"
+      }
+    }
+  ]
+}

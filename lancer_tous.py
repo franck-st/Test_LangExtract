@@ -278,9 +278,10 @@ def reconstruire(extractions):
     return predicted
 
 
-def lancer_contrat(nom, fichier_txt, fichier_attendu, model_id, model_url=None, timeout=None, num_ctx=None, temperature=None, prompt=None, exemples=None):
+def lancer_contrat(nom, fichier_txt, fichier_attendu, model_id, model_url=None, timeout=None, num_ctx=None, temperature=None, prompt=None, exemples=None, passes=1, suffixe_cache=""):
     # On lance un contrat : cache d'abord, sinon appel. Retourne (score, duree, ok, total).
     # model_url / timeout / num_ctx / temperature / prompt / exemples servent aux modèles locaux (Ollama).
+    # passes et suffixe_cache servent aux variantes de test (ex. : effet du nombre de passes).
     if not API_KEY and model_url is None:
         sys.exit("Clé API manquante : définis LANGEXTRACT_API_KEY dans le fichier .env.")
 
@@ -290,8 +291,8 @@ def lancer_contrat(nom, fichier_txt, fichier_attendu, model_id, model_url=None, 
 
     # On assainit le nom du modèle pour les fichiers (« : » est interdit sous Windows)
     modele_fichier = model_id.replace(":", "-")
-    cache = os.path.join(DATA_DIR, "resultats", f"{nom}_{modele_fichier}.json")
-    cache_viz = os.path.join(DATA_DIR, "resultats", f"{nom}_{modele_fichier}.jsonl")
+    cache = os.path.join(DATA_DIR, "resultats", f"{nom}_{modele_fichier}{suffixe_cache}.json")
+    cache_viz = os.path.join(DATA_DIR, "resultats", f"{nom}_{modele_fichier}{suffixe_cache}.jsonl")
 
     with open(os.path.join(DATA_DIR, fichier_txt), encoding="utf-8") as f:
         raw_text = f.read()
@@ -335,7 +336,7 @@ def lancer_contrat(nom, fichier_txt, fichier_attendu, model_id, model_url=None, 
                 prompt_description=prompt,
                 examples=exemples,
                 model_id=model_id,
-                extraction_passes=1,
+                extraction_passes=passes,
                 **kwargs,
             )
         except Exception as e:
