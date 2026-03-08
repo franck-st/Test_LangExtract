@@ -1,0 +1,36 @@
+{
+  "contrat": "pret_simple_scan",
+  "modele": "gemma3:4b",
+  "score": 100.0,
+  "duree_secondes": 49.67,
+  "extractions": [
+    {
+      "extraction_class": "nom_projet",
+      "extraction_text": "NOUVEL ATELIER",
+      "attributes": {}
+    },
+    {
+      "extraction_class": "emprunteur",
+      "extraction_text": "MENUISERIE BERTHOUD SAS",
+      "attributes": {}
+    },
+    {
+      "extraction_class": "facilite",
+      "extraction_text": "Prêt Unique d'un montant principal de 120 000 EUR (cent vingt mille euros), destiné au financement du nouvel atelier de production.",
+      "attributes": {
+        "nom": "Prêt Unique",
+        "montant": 120000,
+        "devise": "EUR",
+        "type": "Prêt amortissable",
+        "maturite_mois": 48
+      }
+    },
+    {
+      "extraction_class": "marge_initiale",
+      "extraction_text": "1,80%",
+      "attributes": {
+        "valeur": 1.8
+      }
+    }
+  ]
+}
