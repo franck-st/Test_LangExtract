@@ -1,0 +1,16 @@
+champ,runs,rappel_pct,precision_pct
+facilites.*.type,21,33.3,33.3
+agent,12,75.0,100.0
+covenants.levier_max_2026,10,80.0,100.0
+seuil_defaut_croise.devise,10,80.0,100.0
+seuil_defaut_croise.montant,10,80.0,100.0
+covenants.couverture_interets_min,8,87.5,100.0
+emprunteur,17,88.2,88.2
+facilites.*.devise,21,90.5,100.0
+facilites.*.montant,21,90.5,90.5
+marge_initiale_pct,17,94.1,94.1
+covenants.levier_max_2027,6,100.0,100.0
+covenants.plafond_retraitements_ebitda_pct,6,100.0,100.0
+facilites.*.maturite_mois,21,100.0,100.0
+facilites.*.nom,21,100.0,100.0
+nom_projet,17,100.0,100.0
